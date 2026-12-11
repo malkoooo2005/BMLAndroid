@@ -15,10 +15,10 @@ object ApkSigner {
         identity: KeystoreManager.SigningIdentity,
         minSdkVersion: Int = 24,
     ) {
-        val signerConfig = ApkSigner.SignerConfig.Builder("BML")
-            .setPrivateKey(identity.privateKey)
-            .setCertificates(listOf(identity.certificate))
-            .build()
+                val signerConfig = ApkSigner.SignerConfig.Builder(
+            "BML", identity.privateKey, listOf(identity.certificate)
+        ).build()
+            
 
         ApkSigner.Builder(listOf(signerConfig))
             .setInputApk(input)
